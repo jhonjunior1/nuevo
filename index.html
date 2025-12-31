@@ -8,6 +8,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
 
 <style>
+:root{
+    --primary:#00f2fe;
+    --secondary:#4facfe;
+}
+
+*{
+    box-sizing:border-box;
+}
+
 body{
     margin:0;
     font-family:'Montserrat',sans-serif;
@@ -17,17 +26,18 @@ body{
     display:flex;
     align-items:center;
     justify-content:center;
-    overflow:hidden;
+    overflow-x:hidden;
+    padding:15px;
 }
 
 /* CONTENEDOR */
 .container{
     max-width:700px;
-    width:90%;
+    width:100%;
     background:rgba(255,255,255,0.08);
     backdrop-filter:blur(8px);
     border-radius:18px;
-    padding:30px 25px;
+    padding:28px 22px;
     text-align:center;
     box-shadow:0 0 30px rgba(0,0,0,0.4);
     position:relative;
@@ -36,41 +46,41 @@ body{
 
 h1{
     font-family:'Orbitron',sans-serif;
-    font-size:2.2rem;
+    font-size:clamp(1.6rem,5vw,2.2rem);
     margin-bottom:10px;
-    background:linear-gradient(90deg,#00f2fe,#4facfe);
+    background:linear-gradient(90deg,var(--primary),var(--secondary));
     -webkit-background-clip:text;
     -webkit-text-fill-color:transparent;
 }
 
 h2{
-    font-size:1.1rem;
+    font-size:clamp(0.95rem,3.5vw,1.1rem);
     font-weight:500;
-    margin-bottom:20px;
+    margin-bottom:18px;
     opacity:0.9;
 }
 
 p{
-    font-size:0.95rem;
-    line-height:1.5;
+    font-size:clamp(0.85rem,3.8vw,0.95rem);
+    line-height:1.6;
 }
 
 /* ICONOS */
 .icons{
     display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:15px;
+    grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+    gap:14px;
     margin-top:25px;
 }
 
 .icon-box{
     background:rgba(0,0,0,0.25);
     border-radius:12px;
-    padding:15px 8px;
+    padding:16px 10px;
 }
 
 .icon{
-    font-size:28px;
+    font-size:26px;
     margin-bottom:8px;
 }
 
@@ -79,19 +89,20 @@ p{
     opacity:0.85;
 }
 
+/* FOOTER */
 .footer{
     margin-top:20px;
     font-size:0.75rem;
     opacity:0.7;
 }
 
-/* LLUVIA / CONFETI */
+/* LLUVIA */
 .rain{
     position:fixed;
     top:-10px;
-    width:6px;
-    height:14px;
-    background:linear-gradient(#00f2fe,#4facfe);
+    width:5px;
+    height:12px;
+    background:linear-gradient(var(--primary),var(--secondary));
     opacity:0.7;
     animation:fall linear infinite;
     z-index:1;
@@ -100,6 +111,16 @@ p{
 @keyframes fall{
     to{
         transform:translateY(110vh);
+    }
+}
+
+/* AJUSTES EXTRA PARA MÓVILES MUY PEQUEÑOS */
+@media(max-width:360px){
+    .container{
+        padding:22px 16px;
+    }
+    .icon{
+        font-size:22px;
     }
 }
 </style>
@@ -143,7 +164,7 @@ p{
 
 <script>
 /* Generador de lluvia */
-for(let i=0;i<45;i++){
+for(let i=0;i<40;i++){
     const drop=document.createElement("div");
     drop.className="rain";
     drop.style.left=Math.random()*100+"vw";
